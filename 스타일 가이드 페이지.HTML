@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>포트폴리오 스타일가이드</title>
+  <link href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square.css" rel="stylesheet">
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'nanum-square',sans-serif;}
+    body {background:#f3c3e7; color:#333;}
+    header {position:relative; height:60vh; overflow:hidden;}
+    header video {position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; opacity:0.5;}
+    .header-text {position:absolute; top:15%; left:50%; transform:translateX(-50%); text-align:center; color:#fff; font-size:2.5rem; font-weight:700; text-shadow:2px 2px 10px rgba(0,0,0,0.4);}
+    nav {position:absolute; top:10%; left:50%; transform:translateX(-50%);}
+    nav ul {display:flex; gap:40px; list-style:none;}
+    nav ul li a {color:#fff; font-size:1.1rem; font-weight:600; transition:0.3s; padding:8px 12px;}
+    nav ul li a:hover {background:rgba(255,255,255,0.2); border-radius:8px;}
+    section {max-width:1000px; margin:50px auto; padding:30px; border-radius:20px; box-shadow:0 8px 20px rgba(0,0,0,0.1);}
+    h2 {text-align:center; margin-bottom:20px;}
+    /* 컬러 팔레트 */
+    .colors {display:flex; gap:20px; justify-content:center; flex-wrap:wrap;}
+    .color-box {width:120px; height:120px; border-radius:16px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; box-shadow:0 4px 15px rgba(0,0,0,0.15);}
+    .color-primary {background:#66d9e8;}
+    .color-secondary {background:#b197fc;}
+    .color-text {background:#333;}
+    .color-bg {background:#f9f9f9; color:#333; border:1px solid #ccc;}
+    /* 버튼/모달 */
+    .buttons {display:flex; gap:20px; justify-content:center; flex-wrap:wrap; margin-bottom:20px;}
+    .btn {padding:12px 24px; border:none; border-radius:12px; font-weight:600; cursor:pointer; transition:0.3s; box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+    .btn-primary {background:#66d9e8; color:#fff;}
+    .btn-primary:hover {background:#5ac6db;}
+    .btn-secondary {background:#b197fc; color:#fff;}
+    .btn-secondary:hover {background:#9b81e6;}
+    /* 모달 */
+    .modal {display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center;}
+    .modal-content {background:#fff; padding:30px; border-radius:20px; max-width:500px; text-align:center; box-shadow:0 8px 20px rgba(0,0,0,0.2);}
+    .close {margin-top:20px; cursor:pointer; color:#666; font-weight:600;}
+    /* 영상 */
+    video {width:100%; border-radius:16px; box-shadow:0 8px 20px rgba(0,0,0,0.15);}
+    /* Demo/GitHub 링크 */
+    .project-links {display:flex; gap:20px; justify-content:center; margin-top:20px;}
+    .project-links a {padding:10px 20px; background:#333; color:#fff; border-radius:12px; text-decoration:none; font-weight:600; transition:0.3s;}
+    .project-links a:hover {background:#555;}
+  </style>
+</head>
+<body>
+  <header>
+    <video src="video/모던
+    .mp4" autoplay muted loop playsinline></video>
+    <div class="header-text">Crafting Clean Interfaces,<br>One Pixel at a Time</div>
+    <nav>
+      <ul>
+        <li><a href="#colors">Colors</a></li>
+        <li><a href="#typography">Typography</a></li>
+        <li><a href="#components">Components</a></li>
+        <li><a href="#projects">Projects</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 컬러 팔레트 -->
+  <section id="colors">
+    <h2>컬러 팔레트</h2>
+    <div class="colors">
+      <div class="color-box color-primary">Primary</div>
+      <div class="color-box color-secondary">Secondary</div>
+      <div class="color-box color-text">Text</div>
+      <div class="color-box color-bg">Background</div>
+    </div>
+  </section>
+
+  <!-- 타이포그래피 -->
+  <section id="typography">
+    <h2>타이포그래피</h2>
+    <video src="헬로우모션그래픽.mp4" controls></video>
+  </section>
+
+  <!-- 버튼 / 모달 -->
+  <section id="components">
+    <h2>버튼 & 모달</h2>
+    <div class="buttons">
+      <button class="btn btn-primary">Primary</button>
+      <button class="btn btn-secondary">Secondary</button>
+      <button class="btn btn-primary" onclick="openModal()">모달 열기</button>
+    </div>
+  </section>
+
+  <!-- 프로젝트 링크 -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project-links">
+      <a href="카드갤러리/카드갤러리.html" target="_blank">Card Gallery Demo</a>
+      <a href="https://github.com/gb24404156-boop/card-gallery" target="_blank">Card Gallery GitHub</a>
+      <a href="카페메뉴판 스타일카드.html" target="_blank">Menu Demo</a>
+      <a href="https://github.com/gb24404156-boop/card-gallery" target="_blank">Menu GitHub</a>
+    </div>
+  </section>
+
+  <!-- 모달 -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h3>모달 창</h3>
+      <p>재사용 가능한 UI 모달 예시입니다.</p>
+      <div class="close" onclick="closeModal()">닫기</div>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {document.getElementById('modal').style.display='flex';}
+    function closeModal() {document.getElementById('modal').style.display='none';}
+  </script>
+</body>
+</html>
